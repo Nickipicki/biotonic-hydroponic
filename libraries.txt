@@ -1,0 +1,58 @@
+Benötigte Arduino Libraries für Biotonic Hydroponic System
+========================================================
+
+1. Adafruit GFX Library
+   - Verwalter: Adafruit
+   - Version: 1.11.3 oder neuer
+   - Für: Display-Grafik-Funktionen
+
+2. Adafruit ST7789 Library
+   - Verwalter: Adafruit
+   - Version: 1.6.0 oder neuer
+   - Für: Waveshare 1.69" LCD Display
+
+3. OneWire Library
+   - Verwalter: Jim Studt
+   - Version: 2.3.7 oder neuer
+   - Für: DS18B20 Temperatursensor
+
+4. DallasTemperature Library
+   - Verwalter: Miles Burton
+   - Version: 3.9.0 oder neuer
+   - Für: DS18B20 Temperatursensor (erweiterte Funktionen)
+
+Installation über Arduino IDE:
+=============================
+1. Arduino IDE öffnen
+2. Tools → Manage Libraries...
+3. Nach den Library-Namen suchen
+4. "Install" klicken
+
+Alternative Installation:
+========================
+1. GitHub Repositorys klonen
+2. In Arduino/libraries/ Ordner kopieren
+3. Arduino IDE neu starten
+
+GitHub Links:
+=============
+- Adafruit GFX: https://github.com/adafruit/Adafruit-GFX-Library
+- Adafruit ST7789: https://github.com/adafruit/Adafruit-ST7789-Library
+- OneWire: https://github.com/PaulStoffregen/OneWire
+- DallasTemperature: https://github.com/milesburton/Arduino-Temperature-Control-Library
+
+Board Manager:
+==============
+ESP32 Board Package:
+- URL: https://dl.espressif.com/dl/package_esp32_index.json
+- Board: ESP32C6 Dev Module
+- Upload Speed: 921600
+- CPU Frequency: 160MHz
+- Flash Size: 4MB
+- Partition Scheme: Default 4MB
+
+Kompatibilität:
+===============
+- Arduino IDE: 1.8.19 oder neuer
+- ESP32 Core: 2.0.0 oder neuer
+- ESP32-C6 Support: ab Core 2.0.0

@@ -1,0 +1,99 @@
+BIOTONIC HYDROPONIC SYSTEM - ANSCHELUSSÜBERSICHT
+==================================================
+
+ESP32-C6 PINOUT:
+================
+                USB
+                |
+    [GPIO21] [GPIO20] [GPIO19] [GPIO18] [GPIO17] [GPIO16] [GPIO15]
+    [GPIO14] [GPIO13] [GPIO12] [GPIO11] [GPIO10] [GPIO9]  [GPIO8]
+    [GPIO7]  [GPIO6]  [GPIO5]  [GPIO4]  [GPIO3]  [GPIO2]  [GPIO1]
+    [GPIO0]  [3.3V]   [GND]    [5V]     [A0]     [A1]     [A2]
+
+WAVESHARE 1.69" LCD DISPLAY:
+============================
+Display Pin    ESP32-C6 Pin    Funktion
+VCC           3.3V            Versorgung
+GND           GND             Masse
+DIN           D10             SPI Data (MOSI)
+CLK           D9              SPI Clock
+CS            D5              Chip Select
+DC            D2              Data/Command
+RST           D4              Reset
+BL            D1              Backlight Control
+
+SENSOREN:
+=========
+Wasserfluss-Sensor (YF-S201):
+- Rot: 5V (oder 3.3V)
+- Schwarz: GND
+- Gelb: D8 (mit 10kΩ Pull-up zu 3.3V)
+
+pH-Sensor (analog):
+- VCC: 3.3V
+- GND: GND
+- Signal: A0
+
+DS18B20 Temperatursensor:
+- VCC: 3.3V
+- GND: GND
+- Data: D7
+- Pull-up: 4.7kΩ zwischen Data und 3.3V
+
+AKTOREN:
+========
+Pumpe (über Relais):
+- Relais VCC: 5V
+- Relais GND: GND
+- Relais IN: D6
+- Relais NO: 12V Pumpe (+)
+- Relais COM: 12V Pumpe (-)
+
+LED (Beleuchtung):
+- LED +: D3
+- LED -: GND
+- (mit Vorwiderstand je nach LED-Typ)
+
+STROMVERSORGUNG:
+================
+ESP32-C6: 3.3V (über USB oder externe 3.3V)
+Display: 3.3V
+Sensoren: 3.3V
+Relais: 5V
+Pumpe: 12V (über Relais)
+LED: 3.3V (über D3)
+
+WICHTIGE HINWEISE:
+==================
+1. Alle GND-Pins verbinden (gemeinsame Masse)
+2. 3.3V für ESP32, Display und Sensoren
+3. 5V für Relais
+4. 12V für Pumpe (über Relais)
+5. Pull-up Widerstände für Sensoren
+6. Vorwiderstand für LED
+7. Spannungspegel beachten (3.3V vs 5V)
+
+SICHERHEIT:
+===========
+- Spannungspegel beachten
+- Kurzschlüsse vermeiden
+- Isolierung bei 12V
+- Erdung bei Metallgehäuse
+- Fehlerstromschutzschalter empfohlen
+
+TROUBLESHOOTING:
+===============
+Display zeigt nichts:
+- SPI-Verbindungen prüfen
+- 3.3V Versorgung messen
+- CS, RST, DC Pins kontrollieren
+
+Sensoren funktionieren nicht:
+- pH-Sensor: Kalibrierung erforderlich
+- Flow Sensor: Interrupt funktioniert?
+- Temperatur: Pull-up Widerstand prüfen
+
+Pumpe startet nicht:
+- Relais-Verbindung prüfen
+- 12V Versorgung für Pumpe
+- GPIO17 Ausgang testen

@@ -1,0 +1,33 @@
+# Arduino IDE
+*.ino.bak
+*.ino.orig
+*.ino.local
+
+# Build directories
+build/
+*.o
+*.elf
+*.bin
+*.hex
+
+# IDE files
+.vscode/
+.arduino15/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Libraries (if using local libraries)
+libraries/

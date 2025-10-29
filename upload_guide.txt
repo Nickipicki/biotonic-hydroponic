@@ -1,0 +1,58 @@
+ESP32-C6 Upload Problem - Lösung
+================================
+
+Problem: "This chip is ESP32-C6, not ESP32. Wrong chip argument?"
+
+Lösung:
+=======
+
+1. Arduino IDE Board-Einstellungen:
+   - Tools → Board → ESP32 Arduino → ESP32C6 Dev Module
+   - Tools → Upload Speed → 115200 (langsamer)
+   - Tools → CPU Frequency → 160MHz
+   - Tools → Flash Size → 4MB
+   - Tools → Partition Scheme → Default 4MB
+
+2. Falls das nicht funktioniert:
+   - Tools → Board → ESP32 Arduino → ESP32 Dev Module
+   - Tools → Upload Speed → 921600
+   - Tools → CPU Frequency → 240MHz
+
+3. Boot-Modus manuell:
+   - BOOT-Button gedrückt halten
+   - RESET-Button drücken
+   - RESET-Button loslassen
+   - BOOT-Button loslassen
+   - Upload starten
+
+4. Alternative Upload-Methode:
+   - ESP32-C6 in Boot-Modus versetzen
+   - Upload mit esptool.py:
+     esptool.py --chip esp32c6 --port COM6 write_flash 0x0 firmware.bin
+
+5. Falls immer noch Probleme:
+   - Anderen USB-Port versuchen
+   - USB-Kabel wechseln
+   - Arduino IDE neu starten
+   - ESP32-C6 Board Package neu installieren
+
+Board Package URL:
+==================
+https://dl.espressif.com/dl/package_esp32_index.json
+
+Installation:
+=============
+1. Arduino IDE → File → Preferences
+2. Additional Board Manager URLs hinzufügen
+3. Tools → Board → Boards Manager
+4. "ESP32" suchen und installieren
+5. ESP32C6 Dev Module auswählen
+
+Upload-Einstellungen:
+=====================
+- Board: ESP32C6 Dev Module
+- Upload Speed: 115200
+- CPU Frequency: 160MHz
+- Flash Size: 4MB
+- Partition Scheme: Default 4MB
+- Port: COM6 (oder dein Port)

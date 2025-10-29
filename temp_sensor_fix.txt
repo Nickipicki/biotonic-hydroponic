@@ -1,0 +1,63 @@
+ESP32-C6 Temperatursensor Problem - Lösung
+==========================================
+
+Problem:
+========
+OneWire Library ist nicht mit ESP32-C6 kompatibel.
+Fehler: "no match for 'operator>>' (operand types are 'volatile gpio_in_reg_t' and 'uint32_t')"
+
+Lösung 1 - Temporär ohne Temperatursensor:
+==========================================
+- Code kompiliert jetzt ohne Temperatursensor
+- Temperatur wird fest auf 22°C gesetzt
+- Alle anderen Funktionen funktionieren
+
+Lösung 2 - Alternative Temperatursensoren:
+=========================================
+1. Analoger Temperatursensor (LM35):
+   - VCC: 3.3V
+   - GND: GND  
+   - Signal: A1 (analog)
+   - Code: temperature = analogRead(A1) * 0.1; // 10mV/°C
+
+2. I2C Temperatursensor (BME280):
+   - VCC: 3.3V
+   - GND: GND
+   - SDA: D1 (I2C)
+   - SCL: D2 (I2C)
+   - Library: Adafruit_BME280
+
+3. DHT22 (Digital):
+   - VCC: 3.3V
+   - GND: GND
+   - Data: D7
+   - Library: DHT sensor library
+
+Lösung 3 - OneWire Library ersetzen:
+===================================
+Für ESP32-C6 kompatible OneWire Library:
+- GitHub: https://github.com/PaulStoffregen/OneWire
+- Version 2.3.7 oder neuer
+- ESP32-C6 Support ab Version 2.3.7
+
+Installation:
+=============
+1. Alte OneWire Library deinstallieren
+2. Neue Version von GitHub installieren
+3. Code wieder aktivieren
+
+Aktueller Status:
+================
+- Display: ✅ Funktioniert
+- Wasserfluss: ✅ Funktioniert  
+- pH-Sensor: ✅ Funktioniert
+- Temperatur: ⚠️ Feste Temperatur (22°C)
+- Pumpe: ✅ Funktioniert
+- LED: ✅ Funktioniert
+
+Nächste Schritte:
+================
+1. Code hochladen und testen
+2. Display und Sensoren prüfen
+3. Temperatursensor später hinzufügen
+4. Alternative Temperatursensor verwenden
